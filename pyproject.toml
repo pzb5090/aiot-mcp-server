@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aiot-mcp-server"
+version = "1.0.0"
+description = "MCP server for industrial CNC & PLC protocol guides, register maps, alarm codes, and verified source-code packages on aiot.do"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "aiot.do", email = "support@aiot.do" },
+]
+keywords = [
+  "mcp",
+  "mcp-server",
+  "model-context-protocol",
+  "industrial-iot",
+  "cnc",
+  "plc",
+  "fanuc",
+  "focas",
+  "modbus",
+  "opc-ua",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Libraries",
+  "Topic :: Scientific/Engineering",
+]
+dependencies = [
+  "mcp>=1.2.0",
+  "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+]
+
+[project.scripts]
+aiot-mcp-server = "aiot_mcp_server.server:main"
+
+[project.urls]
+Homepage = "https://aiot.do/en/docs/mcp-guide"
+Documentation = "https://aiot.do/en/docs/mcp-guide"
+Repository = "https://github.com/pzb5090/aiot-mcp-server"
+Issues = "https://github.com/pzb5090/aiot-mcp-server/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]

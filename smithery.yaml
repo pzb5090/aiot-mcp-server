@@ -1,0 +1,28 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      aiotMcpApiKey:
+        type: string
+        title: aiot.do MCP API Key
+        description: >-
+          Optional Bearer API key (mcp_...) from https://aiot.do/en/account
+          (1,000 free calls/month). Leave blank to inspect all 11 tool schemas offline.
+      aiotMcpEndpoint:
+        type: string
+        title: Custom MCP Endpoint URL
+        default: https://aiot.do/mcp-search/
+        description: >-
+          Optional override for the aiot.do Streamable HTTP MCP endpoint.
+  commandFunction: |-
+    (config) => ({
+      command: 'aiot-mcp-server',
+      args: [],
+      env: {
+        ...(config.aiotMcpApiKey ? { AIOT_MCP_API_KEY: config.aiotMcpApiKey } : {}),
+        ...(config.aiotMcpEndpoint ? { AIOT_MCP_ENDPOINT: config.aiotMcpEndpoint } : {})
+      }
+    })
+  exampleConfig: {}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "do.aiot/aiot-search",
+  "title": "aiot.do Industrial CNC & PLC Knowledge Search",
+  "description": "Search CNC & PLC data-collection guides, protocol tables, and source code on aiot.do.",
+  "version": "1.0.0",
+  "websiteUrl": "https://aiot.do/en/docs/mcp-guide",
+  "repository": {
+    "url": "https://github.com/pzb5090/aiot-mcp-server",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://aiot.do/mcp-search/",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer MCP API key generated at https://aiot.do/en/account (format: Bearer mcp_xxxxxxxx). Includes 1,000 free calls/month.",
+          "isRequired": true,
+          "isSecret": true,
+          "placeholder": "Bearer mcp_xxxxxxxxxxxxxxxx"
+        }
+      ]
+    }
+  ]
+}
