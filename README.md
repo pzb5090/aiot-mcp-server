@@ -9,25 +9,28 @@ Official open-source **Model Context Protocol (MCP)** server and stdio bridge fo
 - **20+ CNC controls**: FANUC FOCAS / Ethernet, Haas MDC/Q, Okuma OSP-API/THINC, Mazak Smooth/MTConnect, Siemens 840D/S7, HEIDENHAIN LSV2/DNC, Mitsubishi MELDAS, Syntec, Brother
 - **26 PLC brands & industrial protocols**: Siemens S7, Allen-Bradley CIP/Micro800, Mitsubishi MELSEC MC/FX5U, Omron FINS/CIP, Beckhoff ADS, Keyence, Inovance, Modbus TCP/RTU, OPC UA, SECS/GEM
 
-Connect Claude Desktop, Cursor, VS Code Copilot, Cline, Roo Code, OpenAI Codex CLI, or any MCP-compatible agent to look up exact protocol frames, register maps, alarm codes, and verified engineering source code.
+Connect Claude Desktop, Cursor, VS Code Copilot, Cline, Roo Code, OpenAI Codex CLI, Tencent CodeBuddy / WorkBuddy, or any MCP-compatible agent to look up exact protocol frames, register maps, alarm codes, and verified engineering source code.
 
 ---
 
-## Get a Free API Key
+## Get a Free API Key & Quotas
+
+Anonymous read-only protocol discovery (`initialize`, `notifications/initialized`, `tools/list`, `ping`) works directly on `https://aiot.do/mcp-search/` with **no API key**. To call tools and search guides or source code, generate a free `mcp_` key:
 
 Every signed-in account on **aiot.do** includes **1,000 free MCP calls per month** (no subscription required, resets on the 1st of each month; 60 requests/minute burst limit):
 
-1. Sign in at **[aiot.do/en/account](https://aiot.do/en/account)**
+1. Sign in at **[aiot.do/en/account](https://aiot.do/en/account)** (Chinese UI: **[aiot.do/account?tab=ai](https://aiot.do/account?tab=ai)**)
 2. Open the **MCP API Key** section and generate a key (`mcp_xxxxxxxx`)
-3. Read the complete setup reference at **[aiot.do/en/docs/mcp-guide](https://aiot.do/en/docs/mcp-guide)**
+3. Read the complete setup reference at **[aiot.do/en/docs/mcp-guide](https://aiot.do/en/docs/mcp-guide)** (Chinese: **[aiot.do/docs/mcp-guide](https://aiot.do/docs/mcp-guide)**)
 
-All tools are strictly **read-only**. Your key grants immediate access to all free public guides and demo projects, plus any paid guides, multi-part series, source-code packages, or bundles unlocked on your account via one-time purchase.
+- **Need higher volume? Zero subscriptions.** A stackable one-time **10,000-call Extra Quota Pack** (12-month validity) is available at **[aiot.do/account?tab=ai](https://aiot.do/account?tab=ai)** (live on the CN site at **¥49.00**; USD Creem checkout rolling out). Your free 1,000/month quota is always consumed first before deducting from any active pack.
+- All tools are strictly **read-only**. Your key grants immediate access to all free public guides and demo projects, plus any paid guides, multi-part series, source-code packages, or bundles unlocked on your account via one-time purchase.
 
 ---
 
 ## Option A — Direct Remote Streamable HTTP (Recommended)
 
-Most modern MCP clients connect directly to the hosted endpoint at `https://aiot.do/mcp-search/` with zero local installation.
+Most modern MCP clients connect directly to the hosted endpoint at `https://aiot.do/mcp-search/` with zero local installation. Always keep the trailing `/`.
 
 ### Claude Desktop / Cursor / Cline
 
@@ -71,6 +74,14 @@ type = "streamable-http"
 url = "https://aiot.do/mcp-search/"
 headers = { "Authorization" = "Bearer mcp_YOUR_KEY" }
 ```
+
+### Tencent CodeBuddy / WorkBuddy
+
+Add a remote MCP server in CodeBuddy or WorkBuddy:
+
+- **Type**: `Streamable HTTP`
+- **URL**: `https://aiot.do/mcp-search/`
+- **Header**: `Authorization: Bearer mcp_YOUR_KEY`
 
 ---
 
@@ -135,12 +146,15 @@ docker run -i --rm -e AIOT_MCP_API_KEY=mcp_YOUR_KEY aiot-mcp-server
 
 ---
 
-## Try Online on Glama
+## Official Registry & Verified Directories
 
-You can explore `aiot-mcp-server` on its **[Glama MCP Server Listing](https://glama.ai/mcp/servers/pzb5090/aiot-mcp-server)** before installing it locally:
+Explore, verify, and test `aiot-mcp-server` across official and community MCP registries:
 
-- Browse all 11 registered read-only tools and check the server's quality score
-- Inspect schemas and test the server online using **[Glama MCP Inspector](https://glama.ai/mcp/inspector)**
+- **Official MCP Registry**: Published as `do.aiot/aiot-search` ([registry.modelcontextprotocol.io](https://registry.modelcontextprotocol.io/v0/servers?search=do.aiot))
+- **Glama MCP Connectors (Domain-Verified)**: Live health check and 11-tool schema index ([Glama Connector](https://glama.ai/mcp/connectors/do.aiot/aiotdo-industrial-cnc-and-plc-knowledge-search))
+- **Glama MCP Server Listing & Inspector**: Browse quality score and test schemas interactively via [Glama Server Listing](https://glama.ai/mcp/servers/pzb5090/aiot-mcp-server) and [Glama MCP Inspector](https://glama.ai/mcp/inspector)
+- **ModelScope MCP Plaza (魔搭社区)**: Public listing at [pzb5090/aiot-search](https://www.modelscope.cn/mcp/servers/pzb5090/aiot-search)
+- **Awesome MCP Lists**: Merged into [TensorBlock/awesome-mcp-servers](https://github.com/TensorBlock/awesome-mcp-servers/pull/12476)
 
 ---
 
@@ -189,9 +203,10 @@ Each prompt below exercises **100% free public guides and projects** on `aiot.do
 
 ## Related Projects & Resources
 
-- **MCP Setup Guide & Documentation**: [https://aiot.do/en/docs/mcp-guide](https://aiot.do/en/docs/mcp-guide)
+- **MCP Setup Guide & Documentation**: [English](https://aiot.do/en/docs/mcp-guide) · [中文文档](https://aiot.do/docs/mcp-guide)
 - **FANUC FOCAS2 Diagnostic Starter (.NET 8 C# + TCP 8193 Preflight)**: [pzb5090/fanuc-focas-starter](https://github.com/pzb5090/fanuc-focas-starter)
 - **aiot.do Knowledge Library**: [https://aiot.do/en](https://aiot.do/en)
+- **Team & Commercial Licensing**: [https://aiot.do/en/team](https://aiot.do/en/team) (`support@aiot.do`)
 
 ## Security & Privacy
 
